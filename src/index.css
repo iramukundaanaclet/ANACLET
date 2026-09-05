@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy-950: #05080f;
+  --color-navy-900: #070d18;
+  --color-navy-800: #0c1526;
+  --color-navy-700: #132038;
+  --color-navy-600: #1c2c4a;
+  --color-spark-400: #38d0ff;
+  --color-spark-500: #12b3ee;
+  --color-spark-600: #0a8dbe;
+  --color-ember-400: #ff9f45;
+  --color-ember-500: #f97316;
+  --color-ember-600: #d95c07;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    Roboto, Arial, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-navy-950);
+  color: #e8eef7;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-spark-400);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Decorative circuit grid used behind hero / section backgrounds. */
+.circuit-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(56, 208, 255, 0.07) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(56, 208, 255, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--color-spark-500);
+  color: #04101c;
+  font-weight: 600;
+  border-radius: 0.5rem;
+}
+
+/* Current-flow animation for wiring diagrams. */
+@keyframes current-dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.current-animated {
+  stroke-dasharray: 8 12;
+  animation: current-dash 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .current-animated {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
