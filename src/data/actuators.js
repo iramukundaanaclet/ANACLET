@@ -1,0 +1,68 @@
+// Actuator learning cards. Control chain:
+// ECU / control unit -> control circuit -> actuator -> ground or power return.
+
+export const actuators = [
+  {
+    id: 'injector',
+    name: 'Fuel Injector',
+    controlled: 'Usually switched on the ground side by the control unit',
+    what: 'An electrically operated valve that sprays fuel when its coil is energised.',
+    chain: ['ECU', 'Control circuit', 'Injector coil', 'Supply from main relay'],
+    symptoms: ['Misfire on one cylinder', 'Rough idle', 'Injector circuit fault code'],
+    testing: 'Confirm the supply at the connector, then confirm the control unit is switching the control side.',
+  },
+  {
+    id: 'ignition-coil',
+    name: 'Ignition Coil',
+    controlled: 'Primary circuit switched by the control unit or ignition module',
+    what: 'Produces the high voltage needed for the spark.',
+    chain: ['ECU', 'Primary control', 'Coil primary winding', 'Coil secondary output'],
+    symptoms: ['Misfire', 'Hard starting', 'Ignition circuit fault code'],
+    testing: 'Check the primary supply and control, and inspect the connector. Compare resistance values with the specification.',
+  },
+  {
+    id: 'fuel-pump',
+    name: 'Fuel Pump',
+    controlled: 'Through a relay commanded by the control unit',
+    what: 'Supplies fuel at working pressure.',
+    chain: ['ECU', 'Pump relay', 'Pump supply', 'Pump ground'],
+    symptoms: ['Engine cranks but does not start', 'Loss of power under load', 'No pump sound when switching on'],
+    testing: 'Confirm the relay is commanded, then check supply and ground at the pump connector.',
+  },
+  {
+    id: 'cooling-fan',
+    name: 'Cooling Fan',
+    controlled: 'Through one or more relays, commanded by the control unit or a temperature switch',
+    what: 'Moves air through the radiator to control engine temperature.',
+    chain: ['ECU', 'Fan relay', 'Fan motor', 'Ground'],
+    symptoms: ['Overheating in traffic', 'Fan runs continuously', 'Fan circuit fault code'],
+    testing: 'Check the relay control, then check supply and ground at the fan connector.',
+  },
+  {
+    id: 'solenoid',
+    name: 'Solenoid',
+    controlled: 'Coil energised by the control unit or a switch',
+    what: 'Converts current into a straight-line mechanical movement.',
+    chain: ['ECU or switch', 'Coil supply', 'Coil control/ground', 'Mechanical movement'],
+    symptoms: ['Function does not operate', 'Intermittent operation', 'Circuit fault code'],
+    testing: 'Check supply and control at the connector, and confirm the mechanical movement when commanded.',
+  },
+  {
+    id: 'relay',
+    name: 'Relay',
+    controlled: 'Small control current energises the coil',
+    what: 'An electrically operated switch that lets a small signal control a large load.',
+    chain: ['Control signal', 'Relay coil', 'Relay contacts', 'Load'],
+    symptoms: ['Load never operates', 'Load stays on', 'Clicking with no output'],
+    testing: 'Check the coil control circuit, then check for output at the switched terminal while energised.',
+  },
+  {
+    id: 'starter-solenoid',
+    name: 'Starter Solenoid',
+    controlled: 'Control current from the ignition switch or starter relay',
+    what: 'Engages the starter drive and switches heavy current to the starter motor.',
+    chain: ['Ignition switch', 'Starter relay', 'Solenoid coil', 'Solenoid contacts', 'Starter motor'],
+    symptoms: ['Single click, no cranking', 'No response when starting', 'Intermittent starting'],
+    testing: 'Check control voltage while cranking is requested, then compare voltage on each side of the solenoid contacts.',
+  },
+]
